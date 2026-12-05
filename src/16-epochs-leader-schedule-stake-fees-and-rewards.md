@@ -239,12 +239,14 @@ bank inherits the record without recomputing the budget. The previous entry reta
 its actual stored epoch; do not assume it is `d-1` if the fork skips whole epochs.
 
 [SOL-EPO-0011] A validator **MUST** decode, update, and use the epoch inflation account
-at the address and with the byte layout above. A reward certificate for an epoch other
-than the stored current or previous epoch has no inflation state and **MUST NOT** credit
-rewards. At an epoch boundary, it **MUST** retain the inherited current record as the
-previous record and store `(R_d,Q_d,d)` as the new current record. Within that epoch,
-it **MUST NOT** replace the boundary budget with a recalculation using a later bank's
-capitalization.
+at the address and with the byte layout above. When processing a reward certificate, a
+validator **MUST** look up the crediting block's epoch (`bank.epoch()`, not
+`reward_epoch`) against the stored current and previous entries (consistent with
+Section 16.6.3); if `bank.epoch()` matches neither stored entry, the block has no
+inflation state and **MUST NOT** credit rewards. At an epoch boundary, it **MUST** retain
+the inherited current record as the previous record and store `(R_d,Q_d,d)` as the new
+current record. Within that epoch, it **MUST NOT** replace the boundary budget with a
+recalculation using a later bank's capitalization.
 
 Mainnet full inflation has the following binary64 inputs. Foundation inflation is
 disabled, so the validator rate equals the total rate.
